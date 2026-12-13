@@ -12,20 +12,101 @@ This is a **production-ready toolkit** for penetration testers and ethical hacke
 ## 📁 Repository Structure (Actual Working Tools)
 
 Metasploit-Ev3rything/
-├── Cheat-Sheets/                    # Quick reference guides for Metasploit commands
-├── Defensive-Analysis/              # Blue team perspective and detection techniques
-├── Documentation/                    # Comprehensive documentation and manuals
-├── Fundamentals/                     # Core Metasploit concepts and basics
-├── Installation/                     # Setup guides for various platforms
-├── Lab-Exercises/                    # Hands-on practical exercises
-├── Notes/                           # Personal notes and observations
-├── Resources/                       # Additional learning materials
-├── Screenshots/                     # Visual guides and proof-of-concept images
-├── Scripts/                         # Automation scripts and tools
-├── Templates/                       # Report templates and configuration files
-├── Troubleshooting/                  # Common issues and solutions
-└── README.md                        # This file
-text
+├── 01-Initial-Access/                    # Getting initial foothold
+│   ├── exploits/                        # Working exploit modules
+│   │   ├── unrealircd_backdoor.py       # Real UnrealIRCd exploit
+│   │   ├── eternalblue_auto.py         # MS17-010 auto-exploit
+│   │   └── web_app_rce/                 # Web app exploits
+│   ├── payloads/                        # Ready-to-use payloads
+│   │   ├── meterpreter_reverse_https.rc
+│   │   ├── beacon_cobaltstrike.profile
+│   │   └── custom_shellcode.bin
+│   └── delivery/                        # Delivery mechanisms
+│       ├── phishing_templates/
+│       ├── malicious_docs/
+│       └── droppers/
+├── 02-Privilege-Escalation/             # Module 8.2 from CompTIA
+│   ├── windows/
+│   │   ├── sam_database_cracker.py     # Actual SAM cracker
+│   │   ├── uac_bypass.py               # Real UAC bypass
+│   │   ├── token_impersonation.ps1     # Token stealing
+│   │   └── mimikatz_automation.py      # Credential dumping
+│   ├── linux/
+│   │   ├── suid_exploit_finder.sh      # SUID finder
+│   │   ├── sudo_injection.py           # Sudo privilege escalation
+│   │   └── kernel_exploits/            # Kernel exploits
+│   └── post-exploit/
+│       ├── add_admin_user.py           # Add user to admin group
+│       ├── enable_rdp.py               # Enable RDP remotely
+│       └── dump_credentials.py         # Extract all creds
+├── 03-Maintain-Access/                  # Module 8.3 from CompTIA
+│   ├── persistence/
+│   │   ├── scheduled_tasks.py          # Create scheduled tasks
+│   │   ├── registry_persistence.ps1    # Registry run keys
+│   │   ├── service_persistence.py      # Create malicious service
+│   │   └── startup_folder.py           # Startup folder persistence
+│   ├── backdoors/
+│   │   ├── metasploit_backdoor.rc      # Metasploit persistence
+│   │   ├── netcat_backdoor.sh          # Netcat listener setup
+│   │   ├── ssh_backdoor.py             # SSH authorized_keys backdoor
+│   │   └── web_shells/                 # PHP/ASP web shells
+│   └── c2_frameworks/
+│       ├── cobaltstrike_profiles/
+│       ├── empire_modules/
+│       └── sliver_implants/
+├── 04-Cover-Tracks/                     # Module 8.4 from CompTIA
+│   ├── log_cleaning/
+│   │   ├── windows_event_log_cleaner.ps1
+│   │   ├── linux_syslog_cleaner.sh
+│   │   ├── apache_log_cleaner.py
+│   │   └── iis_log_remover.py
+│   ├── file_hiding/
+│   │   ├── ntfs_stream_hider.py        # NTFS alternate data streams
+│   │   ├── steganography_tool.py       # Hide files in images
+│   │   ├── openstego_automation.py     # OpenStego wrapper
+│   │   └── hidden_partitions.sh        # Create hidden partitions
+│   └── forensic_obfuscation/
+│       ├── timestomp_tool.py           # Modify file timestamps
+│       ├── mac_address_changer.sh      # Spoof MAC address
+│       └── process_hiding.py           # Hide processes
+├── 05-Post-Exploitation/               # Post-compromise activities
+│   ├── lateral_movement/
+│   │   ├── psexec_automation.py        # PSExec automation
+│   │   ├── wmi_execution.py            # WMI command execution
+│   │   └── smb_execution.py            # SMB service execution
+│   ├── data_exfiltration/
+│   │   ├── data_compressor.py          # Compress stolen data
+│   │   ├── exfil_over_dns.py           # DNS tunnel exfil
+│   │   ├── exfil_over_http.py          # HTTP POST exfil
+│   │   └── encrypted_exfil.py          # Encrypted exfiltration
+│   └── reconnaissance/
+│       ├── network_scanner.py          # Internal network scan
+│       ├── share_enumerator.py         # SMB share enumeration
+│       └── domain_mapper.py            # Active Directory mapping
+├── 06-Tools/                           # Essential hacking tools
+│   ├── password_attacks/
+│   │   ├── john_configs/              # John the Ripper configs
+│   │   ├── hashcat_rules/              # Hashcat rule files
+│   │   ├── rainbow_tables/             # Pre-computed tables
+│   │   └── wordlists/                  # Password wordlists
+│   ├── network_tools/
+│   │   ├── port_scanner.py             # Custom port scanner
+│   │   ├── vulnerability_scanner.py   # Vuln scanner
+│   │   └── packet_sniffer.py           # Network sniffing
+│   └── web_tools/
+│       ├── sql_injection_tester.py     # SQLi detection
+│       ├── xss_scanner.py              # XSS vulnerability scanner
+│       └── directory_bruteforcer.py    # Directory brute force
+├── 07-Scripts/                         # Automation scripts
+│   ├── auto_exploit.py                 # Automatic exploitation
+│   ├── c2_setup.py                     # C2 infrastructure setup
+│   ├── report_generator.py             # Pentest report generator
+│   └── lab_builder.py                  # Build vulnerable labs
+├── 08-Resources/                       # Learning materials
+│   ├── cheatsheets/                    # Quick reference guides
+│   ├── tutorials/                      # Step-by-step tutorials
+│   └── documentation/                  # Tool documentation
+└── README.md                           # This file
 
 
 ## 🔥 Quick Start Guide
