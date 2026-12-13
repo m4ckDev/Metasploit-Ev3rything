@@ -1,4 +1,4 @@
-# Metasploite-Ev3rything: Ultimate Penetration Testing Framework
+# Metasploit-Ev3rything: Ultimate Penetration Testing Framework
 
 ![Metasploit Banner](https://img.shields.io/badge/Metasploit-Framework-red)
 ![License](https://img.shields.io/badge/License-MIT-blue)
@@ -7,7 +7,7 @@
 
 ## 🚀 Overview
 
-Metaploite-Ev3rything is a comprehensive penetration testing framework built on Metasploit with enhanced modules, automated workflows, and educational resources for security professionals. This repository contains real-world exploitation guides, custom modules, and complete lab environments.
+Metasploit-Ev3rything is a comprehensive penetration testing framework built on Metasploit with enhanced modules, automated workflows, and educational resources for security professionals. This repository contains real-world exploitation guides, custom modules, and complete lab environments.
 
 ## 📁 Repository Structure
 
@@ -32,8 +32,8 @@ sudo apt-get update
 sudo apt-get install metasploit-framework
 
 # Clone this repository
-git clone https://github.com/yourusername/Metaploite-Ev3rything.git
-cd Metaploite-Ev3rything
+git clone https://github.com/yourusername/Metasploit-Ev3rything.git
+cd Metasploit-Ev3rything
 
 # Install Python dependencies
 pip3 install -r requirements.txt
