@@ -1,4 +1,4 @@
-# Metaploite-Ev3rything: Ultimate Penetration Testing Framework
+# Metasploite-Ev3rything: Ultimate Penetration Testing Framework
 
 ![Metasploit Banner](https://img.shields.io/badge/Metasploit-Framework-red)
 ![License](https://img.shields.io/badge/License-MIT-blue)
