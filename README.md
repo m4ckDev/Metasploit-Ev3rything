@@ -577,9 +577,7 @@ Want to add a tool that actually works?
     Include error handling - Don't crash on edge cases
     Add usage examples - Show exactly how to use it
     Document requirements - List all dependencies
-    Submit pull request - With working code
-
-<div align="center">
+    Submit a pull request - With working code
 
 ⚠️ USE RESPONSIBLY ⚠️
 
